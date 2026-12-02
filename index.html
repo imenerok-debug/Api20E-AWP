@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b56">
+<meta name="description" content="Application d'aide à l'identification biochimique API 20E.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>API 20E – Application</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f6f8;color:#172b3a}
+header{background:#123b56;color:white;padding:16px 18px;display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px}h1{font-size:18px;margin:0}main{padding:12px;max-width:1100px;margin:auto}
+.notice{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button,a.btn{border:0;border-radius:9px;padding:11px 15px;background:#146b8c;color:white;font-weight:600;text-decoration:none;font-size:14px}
+#app{width:100%;height:calc(100dvh - 190px);min-height:520px;border:0;border-radius:12px;background:white}
+footer{font-size:12px;color:#5b6b76;padding:8px}
+@media(max-width:600px){#app{height:calc(100dvh - 205px);min-height:480px}}
+</style>
+</head>
+<body>
+<header><img src="./icons/icon-192.png" alt=""><h1>API 20E – Identification biochimique</h1></header>
+<main>
+<div class="notice"><strong>Application en ligne.</strong> Une connexion Internet est nécessaire pour utiliser le moteur Streamlit. L'installation PWA ajoute un raccourci sur l'écran d'accueil ; elle ne rend pas l'analyse biologique disponible hors ligne.</div>
+<div class="actions"><button id="install" hidden>Installer l’application</button><a class="btn" href="https://vapi20e-app-a92pa3x5b8v4wkip4ynmcs.streamlit.app/" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a></div>
+<iframe id="app" title="Application API 20E" src="https://vapi20e-app-a92pa3x5b8v4wkip4ynmcs.streamlit.app/" allow="camera"></iframe>
+</main>
+<footer>Outil d'aide à l'identification : toute réaction et toute identification doivent être vérifiées par le biologiste. Ne pas utiliser de données patient identifiantes.</footer>
+<script>
+let deferredPrompt;
+const installButton=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installButton.hidden=false;});
+installButton.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installButton.hidden=true;});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
